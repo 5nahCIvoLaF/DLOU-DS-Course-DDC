@@ -57,6 +57,12 @@
           "name": "大学英语(三)",
           "status": "readme-only",
           "status_text": "仅 README"
+        },
+        {
+          "index": 2,
+          "name": "Java语言程序设计",
+          "status": "archived",
+          "status_text": "实验报告 + 课程设计源码（已打码）"
         }
       ]
     },
