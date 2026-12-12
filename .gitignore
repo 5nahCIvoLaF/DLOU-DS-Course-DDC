@@ -35,3 +35,6 @@ dist/
 # 本机打码词表（公开仓库不放具体姓名学号）
 docs/local/*
 !docs/local/README.md
+
+# Agent 工作区（项目记忆、临时上下文，不进公开仓库）
+.workbuddy/
