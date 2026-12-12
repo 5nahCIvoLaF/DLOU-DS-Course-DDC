@@ -63,6 +63,12 @@
           "name": "Java语言程序设计",
           "status": "archived",
           "status_text": "实验报告 + 课程设计源码（已打码）"
+        },
+        {
+          "index": 3,
+          "name": "Web编程基础",
+          "status": "archived",
+          "status_text": "课程设计报告 + 站点源码 + 答辩 PPT"
         }
       ]
     },
