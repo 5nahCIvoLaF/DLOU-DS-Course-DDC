@@ -53,7 +53,7 @@ $$
 假设有如公式6所示的线性模型，
 
 $$
-y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_n x_n + \varepsilon
+y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_n x_{in} + \varepsilon_i
 $$
 
 其中，yi是观测值，xi1,xi2,…,xin是自变量，β0,β1,…,βn是待估计的参数，ϵi是误差项。
@@ -370,7 +370,9 @@ print("测试集的均方误差（MSE）:", mse)
 
 运行代码13，得到MSE为7.902，精度较线性回归模型有较大提升。同样地，图3给出该模型的模型预测散点图，包含R2值。
 
-![exp2 截图](media/exp2-p18.gif)
+$$
+\min_{\beta_0,\beta_1,\ldots,\beta_n}\sum_{i=1}^{m}\left(y_i - \left(\beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_n x_{in}\right)\right)^{2}
+$$
 
 *图3 随机森林模型预测结果散点图*
 
