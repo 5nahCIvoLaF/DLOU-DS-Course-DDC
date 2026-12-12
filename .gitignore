@@ -1,0 +1,37 @@
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+*~
+
+# Office 临时锁
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+
+# 本地生成站点
+site/
+dist/
+
+# 常见误传
+*.tmp
+*.bak
+*.rar
+
+# 本机打码词表（公开仓库不放具体姓名学号）
+docs/local/*
+!docs/local/README.md

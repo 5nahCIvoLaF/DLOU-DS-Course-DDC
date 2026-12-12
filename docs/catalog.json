@@ -1,0 +1,113 @@
+{
+  "project": "DLOU-DS-Course-DDC",
+  "cohort": "2023",
+  "years": "2023-2027",
+  "semesters": [
+    {
+      "index": 1,
+      "name": "大一上",
+      "path": "1.大一上【2023-2024秋】",
+      "kind": "course",
+      "intro": "2023 级数据科学与大数据技术 · 第一学期。",
+      "courses": [
+        {
+          "index": 1,
+          "name": "大学英语(一)",
+          "status": "readme-only",
+          "status_text": "仅 README"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "大一下",
+      "path": "2.大一下【2023-2024春】",
+      "kind": "course",
+      "intro": "2023 级数据科学与大数据技术 · 第二学期。",
+      "courses": [
+        {
+          "index": 1,
+          "name": "计算机网络",
+          "status": "archived",
+          "status_text": "实验报告已归档（打码 Markdown）"
+        },
+        {
+          "index": 2,
+          "name": "大学英语(二)",
+          "status": "readme-only",
+          "status_text": "仅 README"
+        },
+        {
+          "index": 3,
+          "name": "国家安全",
+          "status": "archived",
+          "status_text": "论文 + 小组汇报（含匿名版 PPT/PDF）"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "大二上",
+      "path": "3.大二上【2024-2025秋】",
+      "kind": "course",
+      "intro": "2023 级数据科学与大数据技术 · 第三学期。",
+      "courses": [
+        {
+          "index": 1,
+          "name": "大学英语(三)",
+          "status": "readme-only",
+          "status_text": "仅 README"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "大二下",
+      "path": "4.大二下【2024-2025春】",
+      "kind": "course",
+      "intro": "2023 级数据科学与大数据技术 · 第四学期。",
+      "courses": [
+        {
+          "index": 1,
+          "name": "大学英语(四)",
+          "status": "readme-only",
+          "status_text": "仅 README"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "大三上",
+      "path": "5.大三上【2025-2026秋】",
+      "kind": "course",
+      "intro": "2023 级数据科学与大数据技术 · 第五学期。",
+      "courses": []
+    },
+    {
+      "index": 6,
+      "name": "大三下",
+      "path": "6.大三下【2025-2026春】",
+      "kind": "course",
+      "intro": "2023 级数据科学与大数据技术 · 第六学期。",
+      "courses": []
+    },
+    {
+      "index": 7,
+      "name": "大四上实训",
+      "path": "7.大四上【2026-2027秋】实训",
+      "kind": "training",
+      "intro": "2023 级数据科学与大数据技术 · 第七学期（实训）。",
+      "footer": "预期会放：专业实训、实习、开题相关材料。具体项目名单待补。\n\n默认不放：实习单位内部资料、未公开数据、含个人信息的鉴定表扫描件（需打码后再考虑是否收录）。",
+      "courses": []
+    },
+    {
+      "index": 8,
+      "name": "大四下实训",
+      "path": "8.大四下【2026-2027春】实训",
+      "kind": "training",
+      "intro": "2023 级数据科学与大数据技术 · 第八学期（实训）。",
+      "footer": "预期会放：毕业设计（论文、代码、答辩材料）。具体题目待补。\n\n默认不放：未打码的评阅书、成绩单、他人未同意公开的数据。",
+      "courses": []
+    }
+  ]
+}

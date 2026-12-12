@@ -1,0 +1,31 @@
+# Agent 须知（先读）
+
+本仓库是 **DLOU-DS-Course-DDC**（大海大 · 数据科学与大数据技术 · 课程作业开源）。  
+面向 Agent 与维护者；同学看根目录 [README.md](README.md) 即可。
+
+## 必读顺序
+
+1. 本文件
+2. [docs/README.md](docs/README.md)（文档地图）
+3. 动手前再读对应篇：
+   - 加课 / 改目录 → [docs/conventions.md](docs/conventions.md)
+   - 用户丢来压缩包或作业文件 → [docs/ingest.md](docs/ingest.md)
+   - 改完要同步哪些文件 → [docs/maintenance.md](docs/maintenance.md)
+
+## 硬约束
+
+- **不要凭培养方案编课表。** 课名、学分、成绩构成以用户给出的为准；没有就写「（待补）」。
+- **学校口语用「大海大」，不要写「海大」。**
+- **课程名单的唯一数据源是** [docs/catalog.json](docs/catalog.json)。增删课先改它，再跑 `python -I scripts/render_indexes.py`。
+- **致谢表只追加、不改已有行。** 三列：人名 | 主要贡献 | 备注。
+- **开源稿必须去个人信息**（姓名、学号、班级、教师、组员名单、文档属性、含人名的文件名）。公开文档里不要罗列打码词表；词表只放本机 [docs/local/](docs/local/README.md)。
+- 原始带封面的 Word / PPT / PDF 默认不入库；转 Markdown 或使用用户提供的匿名版，并清掉文件属性。
+- 不要把老师课件、教材扫描、未公开试卷放进仓库。
+
+## 做完必跑
+
+```bash
+python -I scripts/check_repo.py
+```
+
+有报错先修再结束任务。
