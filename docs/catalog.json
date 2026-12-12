@@ -90,6 +90,12 @@
           "name": "机器学习数学基础",
           "status": "archived",
           "status_text": "四份实验报告（公式转 LaTeX）"
+        },
+        {
+          "index": 3,
+          "name": "操作系统基础",
+          "status": "archived",
+          "status_text": "期末实验报告（银行家算法 + 信号量）"
         }
       ]
     },
