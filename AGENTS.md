@@ -19,6 +19,7 @@
 - **课程名单的唯一数据源是** [docs/catalog.json](docs/catalog.json)。增删课先改它，再跑 `python -I scripts/render_indexes.py`。
 - **致谢表只追加、不改已有行。** 三列：人名 | 主要贡献 | 备注。
 - **开源稿必须去个人信息**（姓名、学号、班级、教师、组员名单、文档属性、含人名的文件名）。公开文档里不要罗列打码词表；词表只放本机 [docs/local/](docs/local/README.md)。
+- **人名一律写拼音英文名**，格式 `Given-name SURNAME`（例 `Xiao-ming WANG`），正文/表格/致谢/代码/网页署名/PPT 都不留汉字；封面姓名学号班级整段删除。
 - 原始带封面的 Word / PPT / PDF 默认不入库；转 Markdown 或使用用户提供的匿名版，并清掉文件属性。
 - 不要把老师课件、教材扫描、未公开试卷放进仓库。
 
