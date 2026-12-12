@@ -84,6 +84,12 @@
           "name": "大学英语(四)",
           "status": "readme-only",
           "status_text": "仅 README"
+        },
+        {
+          "index": 2,
+          "name": "机器学习数学基础",
+          "status": "archived",
+          "status_text": "四份实验报告（公式转 LaTeX）"
         }
       ]
     },
