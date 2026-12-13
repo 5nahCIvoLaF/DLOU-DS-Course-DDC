@@ -125,6 +125,12 @@
           "name": "工程伦理与科技写作",
           "status": "archived",
           "status_text": "排版实验报告（Word + LaTeX）"
+        },
+        {
+          "index": 2,
+          "name": "软件工程",
+          "status": "archived",
+          "status_text": "实验报告 + 期末小组作业（UML 图 + Visio 源文件）"
         }
       ]
     },
