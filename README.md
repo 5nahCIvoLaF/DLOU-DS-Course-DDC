@@ -1,12 +1,8 @@
 # DLOU Data Science Course (DDC)
 
 > 大连海洋大学 · 数据科学与大数据技术 · 课程与作业开源
->
-> **DLOU-DS-Course-DDC**：打破信息差，把怎么学、作业怎么做、坑在哪写清楚。
 
 本仓库面向 [大连海洋大学](https://www.dlou.edu.cn/) 信息工程学院 **数据科学与大数据技术** 专业。目录结构参考 [NEU-Robot-Course-NRC](https://github.com/JaiJaiC/NEU-Robot-Course-NRC)，内容为原创整理，课程会陆续补全。
-
-口语请称 **大海大**，不要简称「海大」（容易和中国海洋大学混淆）。
 
 维护者 / Agent：先读 [AGENTS.md](AGENTS.md)，文档地图见 [docs/README.md](docs/README.md)，课程总表见 [docs/catalog.md](docs/catalog.md)。
 
