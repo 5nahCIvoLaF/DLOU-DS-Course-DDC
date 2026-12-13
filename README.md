@@ -70,7 +70,7 @@ N.课程名/
 |------|----------|------|
 | [I Chan（Yi-xuan YIN）](https://github.com/m-lightt) | 协作整理和关注 | 邀请的自动化系专家 |
 | Miao-YU | 提供了计算机网络课程的问题资料和参考工程文件 |  |
-|  |  |  |
-|  |  |  |
 
-目录组织方式借鉴了东北大学机器人专业的 [NEU-Robot-Course-NRC](https://github.com/JaiJaiC/NEU-Robot-Course-NRC)。人名与贡献陆续补。
+以上为首页致谢。指导教师、同学协作、小组作业成员与资料引用的完整记录见 [docs/credits.md](docs/credits.md)。
+
+目录组织方式借鉴了东北大学机器人专业的 [NEU-Robot-Course-NRC](https://github.com/JaiJaiC/NEU-Robot-Course-NRC)。
