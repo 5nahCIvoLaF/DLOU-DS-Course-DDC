@@ -14,7 +14,8 @@ SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "site", "dist", "__pycache
 
 
 def course_dir_name(course: dict) -> str:
-    return f"{course['index']}.{course['name']}"
+    # dir 用于「显示名与目录名不一致」的课程
+    return course.get("dir") or f"{course['index']}.{course['name']}"
 
 
 def load_needles() -> list[str]:

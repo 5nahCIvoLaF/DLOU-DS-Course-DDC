@@ -7,6 +7,7 @@
 | [../AGENTS.md](../AGENTS.md) | Agent | 硬约束和必读顺序 |
 | [catalog.json](catalog.json) | Agent / 脚本 | **课程名单唯一数据源** |
 | [catalog.md](catalog.md) | 人 | catalog.json 的可读表（脚本生成，勿手改） |
+| [curriculum.md](curriculum.md) | 两者 | 2023 级培养计划全表：78 门课程、课程号、学分、类别（不含成绩） |
 | [conventions.md](conventions.md) | 两者 | 目录命名、课内结构、课程 README 字段 |
 | [ingest.md](ingest.md) | Agent | 压缩包 / 作业如何打码入库 |
 | [pii.md](pii.md) | 两者 | 公开的打码规则（不含具体姓名学号） |
