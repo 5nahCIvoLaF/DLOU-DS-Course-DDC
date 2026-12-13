@@ -119,7 +119,14 @@
       "path": "5.大三上【2025-2026秋】",
       "kind": "course",
       "intro": "2023 级数据科学与大数据技术 · 第五学期。",
-      "courses": []
+      "courses": [
+        {
+          "index": 1,
+          "name": "工程伦理与科技写作",
+          "status": "archived",
+          "status_text": "排版实验报告（Word + LaTeX）"
+        }
+      ]
     },
     {
       "index": 6,
