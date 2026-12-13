@@ -30,3 +30,5 @@ python -I scripts/check_repo.py
 ```
 
 有报错先修再结束任务。
+
+检查通过后**直接 commit 并 push**，不需要事前征求确认。commit 用中文 conventional 风格，一次改动一个 commit。
