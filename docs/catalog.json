@@ -149,6 +149,12 @@
           "name": "云计算系统",
           "status": "archived",
           "status_text": "两篇实验报告（HDFS/Hadoop + HBase/数据清洗）"
+        },
+        {
+          "index": 5,
+          "name": "神经网络基础",
+          "status": "archived",
+          "status_text": "课堂实验 + 基模型说明 + 期末项目书（24 公式 LaTeX）"
         }
       ]
     },
