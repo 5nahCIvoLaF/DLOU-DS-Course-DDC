@@ -143,6 +143,12 @@
           "name": "算法设计与分析",
           "status": "archived",
           "status_text": "实验报告 + 期末小组作业（迷宫电脑鼠仿真）+ 答辩 PPT"
+        },
+        {
+          "index": 4,
+          "name": "云计算系统",
+          "status": "archived",
+          "status_text": "两篇实验报告（HDFS/Hadoop + HBase/数据清洗）"
         }
       ]
     },
