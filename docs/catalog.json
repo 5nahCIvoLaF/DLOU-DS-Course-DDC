@@ -104,6 +104,12 @@
           "name": "操作系统基础",
           "status": "archived",
           "status_text": "期末实验报告（银行家算法 + 信号量）"
+        },
+        {
+          "index": 4,
+          "name": "计算机系统概论",
+          "status": "archived",
+          "status_text": "实验报告（C 语言 99 乘法表 + 编译流程）"
         }
       ]
     },
