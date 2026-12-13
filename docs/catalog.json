@@ -110,6 +110,12 @@
           "name": "计算机系统概论",
           "status": "archived",
           "status_text": "实验报告（C 语言 99 乘法表 + 编译流程）"
+        },
+        {
+          "index": 5,
+          "name": "数据库原理",
+          "status": "archived",
+          "status_text": "实验报告（E-R 设计 + SQL 定义/查询/更新）"
         }
       ]
     },
