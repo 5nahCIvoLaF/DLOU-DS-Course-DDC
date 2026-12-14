@@ -122,6 +122,18 @@
           "name": "数据结构",
           "status": "archived",
           "status_text": "5 次实验报告 + 课程设计（海洋组学系统）+ 答辩 PPT"
+        },
+        {
+          "index": 7,
+          "name": "数据采集与预处理",
+          "status": "archived",
+          "status_text": "课程论文（BeautifulSoup 文献采集）+ 元数据 CSV"
+        },
+        {
+          "index": 8,
+          "name": "大数据采集基础实训",
+          "status": "archived",
+          "status_text": "实训实验报告 + 三份爬虫作业与代码（NCBI / Scrapy / Selenium）"
         }
       ]
     },

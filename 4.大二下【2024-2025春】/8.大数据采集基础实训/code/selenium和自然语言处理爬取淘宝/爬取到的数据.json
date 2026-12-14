@@ -1,0 +1,877 @@
+[
+  {
+    "title": "大数据开发 大陆 大陆 中国香港 中国台湾 澳门 韩国 马来西亚 澳大利亚 全球 新加坡 新西兰 加拿大 日本 越南",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "卖家 服务 市场 卖家 培训中心 体检中心 规则 电商 学习 中心 帮助 中心 客服 商家 客服",
+    "price": null,
+    "sales": null,
+    "location": "贝卖家服务市",
+    "tech_features": {
+      "大数据": [
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "服务 超市 退货 公益 通用 排序 JAVA 开发 VUE Spring 项目 代写 Python 编程 PHP",
+    "price": null,
+    "sales": null,
+    "location": "服务天猫超市",
+    "tech_features": {
+      "编程语言": [
+        "JAVA",
+        "Python",
+        "PHP"
+      ],
+      "dev_type": [
+        "开发"
+      ],
+      "service": [
+        "代写"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "雾里 网络科技 数据 hive scala python java spark flink 离线 算法 程序设计",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "hive",
+        "spark",
+        "flink"
+      ],
+      "编程语言": [
+        "scala",
+        "python",
+        "java"
+      ],
+      "dev_type": [
+        "算法"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "公益 大学 工作室 python 编程 matlab 深度 学习 C++ C语言 php 代码 定制 程序 代写",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "python",
+        "C++",
+        "php",
+        "java",
+        "C#"
+      ],
+      "dev_type": [],
+      "service": [
+        "定制",
+        "代写"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 优创 工作 团队 基础 Hadoop Spark Hive 数据 AI 模型 开发 硅谷 视频教程 外线",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "dev_type": [
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "极光 IT 学院 app 开发 定制 联网 可视化 程序 管理系统 erp 开发 网站",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "dev_type": [
+        "开发",
+        "开发"
+      ],
+      "service": [
+        "定制"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "老店 麦特 网络科技 程序 app 定制 官网 大数据开发 实战 数据 编程 spark 数据库 数据 采集",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发",
+        "spark"
+      ],
+      "dev_type": [],
+      "service": [
+        "定制"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 机械 工业 出版社 Python 开发 项目 程序 编程 调试 数据 可视化 网页 项目 开发",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [
+        "开发",
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "Python 奇遇 易语言 软件 程序开发 脚本 定制 办公 投注 下注 协议 爬虫",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [],
+      "service": [
+        "定制"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "脚本 定制 开发 Hadoop 数据 Spark 开发 Python 程序 Scala 离线 分析 Hive 代写 数仓",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "编程语言": [
+        "Python",
+        "Scala"
+      ],
+      "dev_type": [
+        "开发",
+        "开发",
+        "分析"
+      ],
+      "service": [
+        "定制",
+        "代写"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "金马 天成 信息 科技 Python 编程 深度 学习 机器 学习 神经网络 算法 处理",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [
+        "算法"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "公益 处理 中心 Hadoop 数据 Spark 开发 Python 程序 Scala 可视化 大屏",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark"
+      ],
+      "编程语言": [
+        "Python",
+        "Scala"
+      ],
+      "dev_type": [
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "金马 天成 科技 python 编程 深度 学习 java 代码 编写 语言 算法 程序 指导",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "python",
+        "java"
+      ],
+      "dev_type": [
+        "算法"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 科技 工作室 数据 Hadoop Spark 开发 Scala 离线 分析 Hive 代数 Python 程序",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "编程语言": [
+        "Scala",
+        "Python"
+      ],
+      "dev_type": [
+        "开发",
+        "分析"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "包邮会 代码 小猪 工程师 数据 技术 应用 开发 工程师 证书 报名 资料 外线 学习",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "dev_type": [
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "教育 驿站 体验 满意 满意 满意 感觉 满意 满意 关闭 数据库 设计 开发 定制 管理系统",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "dev_type": [
+        "设计",
+        "开发",
+        "开发"
+      ],
+      "service": [
+        "定制"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "工作室 同款 大数据开发 课程 Hadoop Spark Hive 计算 数据仓库 推荐 系统 算法",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发",
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "dev_type": [
+        "算法"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 广东 广州 金币",
+    "price": null,
+    "sales": "55人付款",
+    "location": null,
+    "tech_features": {
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "知识 执行力 小店 爬虫 数据 抓取 python 编程 程序 app 爬取 分析 可视化",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "python"
+      ],
+      "dev_type": [
+        "分析"
+      ],
+      "service": [
+        "接单"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "公益 回头客 大星 科技 团队 数据 程序 定制 开发 Hadoop Spark Python",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark"
+      ],
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [
+        "开发"
+      ],
+      "service": [
+        "定制"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "课题 解忧 大数据开发 项目 实战 祝锡永 人民邮电出版社 大数据开发 项目 实战 人民邮电出版社",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发",
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 四川 成都 金币 退货 旧书 四川 书城 数据 全栈开发 教程 视频 Hadoop Spark Flink",
+    "price": "6.",
+    "sales": "8456人付款",
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Flink",
+        "Hive",
+        "Hbase"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "包邮新 启点 教育 培训 Spark 大数据开发 职业 教育 计算机 教材 Spark 大数据开发 职业 教育 计算机",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Spark",
+        "大数据开发",
+        "Spark",
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": [
+        "培训"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 北京",
+    "price": null,
+    "sales": "0人付款",
+    "location": null,
+    "tech_features": {
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 当当网 图书 基础 自学 Hadoop Spark Hive 大数据开发 分析 视频教程",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive",
+        "大数据开发"
+      ],
+      "dev_type": [
+        "分析"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "老店 初见 素材 教程 批发 二手书 Spark 大数据开发 唐春玲 周桥 小龙 电子 出版社 Spark 大数据开发",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Spark",
+        "大数据开发",
+        "Spark",
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 四川 成都 金币 退货 回头客 西南 书城 Hadoop 数据 Spark 开发 Python 程序 Flink",
+    "price": "8.",
+    "sales": "120人付款",
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Flink",
+        "Hive"
+      ],
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [
+        "开发",
+        "分析"
+      ],
+      "service": [
+        "代写"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "金码 科技 二手书 Spark 数据 计算 Scala 开发 实战 杨力 人民邮电 Spark 数据 计算 Scala",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Spark",
+        "Spark"
+      ],
+      "编程语言": [
+        "Scala",
+        "Scala"
+      ],
+      "dev_type": [
+        "开发",
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 华北 书城 正版 大数据开发 项目 实战 祝锡永 张良 人民邮电出版社",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 湖南 长沙 金币 退货 回头客 万小谷 书店 Java 大数据开发 工程师 Hadoop 项目 实战 Flink",
+    "price": "6.",
+    "sales": "87人付款",
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "Java"
+      ],
+      "大数据": [
+        "大数据开发",
+        "Hadoop",
+        "Flink"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "老店 天才 精品 教程 Hadoop 数据 Spark 开发 Python 程序 离线 分析 Hive 代写 数仓",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [
+        "开发",
+        "分析"
+      ],
+      "service": [
+        "代写"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "金码 科技 AI 模型 Rag AI agent 开发 部署 调用 微调 编程 代码 数据 实战",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "dev_type": [
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "公益 果壳 资源库 大数据开发 视频教程 课程 Hadoop Spark Hive 计算 数据仓库",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发",
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "青荒 知识 Hadoop 数据 Spark 开发 Python 程序 Scala 离线 分析 Hive 代写 数仓",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "编程语言": [
+        "Python",
+        "Scala"
+      ],
+      "dev_type": [
+        "开发",
+        "分析"
+      ],
+      "service": [
+        "代写"
+      ]
+    },
+    "keywords": []
+  },
+  {
+    "title": "金马 天成 科技 大数据开发 项目 实战 祝锡永 人民邮电出版社 大数据开发 项目 人民邮电出版社 祝锡永 张良",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发",
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 湖北 武汉 老店 大学 旧书店 数仓 开发 etl 开发 大数据开发 面试 宝典 面试 八股文",
+    "price": "3.",
+    "sales": "550人付款",
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发"
+      ],
+      "dev_type": [
+        "开发",
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "包邮鑫鑫 素材 Python 数据 架构 全栈开发 应用",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "Python"
+      ],
+      "dev_type": [
+        "架构"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 北京 金币",
+    "price": "53.",
+    "sales": "191人付款",
+    "location": null,
+    "tech_features": {
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "老店 北京 万泽惠 图书 公司 正版 图书 Spark 数据 计算 Scala 开发 实战",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Spark"
+      ],
+      "编程语言": [
+        "Scala"
+      ],
+      "dev_type": [
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 河北 保定 金币",
+    "price": "51.",
+    "sales": "90人付款",
+    "location": null,
+    "tech_features": {
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "博川 书店 正版 RESTful API 开发 实战 数据 Web 服务 应用 Web 开发 经典 丛书",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "dev_type": [
+        "开发",
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "买过 清华大学出版社 Hadoop 数据 Spark 开发 Flink 数仓 Hive 离线 数仓 可视化 大屏",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Flink",
+        "Hive"
+      ],
+      "dev_type": [
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "公益 程序员 小昌 同学 实战 数据 分布式 处理 系统 开发 应用 井超 杨俊 乔钢柱 机械",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "dev_type": [
+        "开发",
+        "开发"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 重庆 沙坪坝 书店 数据 教程 基础 自学 Hadoop Spark Flink 开发 分析 视频 课程",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Flink"
+      ],
+      "dev_type": [
+        "开发",
+        "分析"
+      ],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "包邮华 拉格 二手书 大数据开发 基础 实践 黄天春 刘振栋 建华 周希宸 阳攀 曹勇 清华大学出版社",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 河南 郑州 金币 退货 回头客 伯乐 书店 python 编程 课程 数据 实战 项目 Flink",
+    "price": "7.",
+    "sales": "020人付款",
+    "location": null,
+    "tech_features": {
+      "编程语言": [
+        "python"
+      ],
+      "大数据": [
+        "Flink"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "老店 无涯 资源 大数据开发 项目 实战 祝锡永 人民邮电出版社 大数据开发 项目 实战 人民邮电出版社 祝锡永",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "大数据开发",
+        "大数据开发"
+      ],
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "付款 湖北 武汉 金币",
+    "price": "6.",
+    "sales": "382人付款",
+    "location": null,
+    "tech_features": {
+      "dev_type": [],
+      "service": []
+    },
+    "keywords": []
+  },
+  {
+    "title": "回头客 华中 书城 Hadoop 数据 实验 python Spark 开发 Scala 离线 分析 Hive 代写 数仓",
+    "price": null,
+    "sales": null,
+    "location": null,
+    "tech_features": {
+      "大数据": [
+        "Hadoop",
+        "Spark",
+        "Hive"
+      ],
+      "编程语言": [
+        "python",
+        "Scala"
+      ],
+      "dev_type": [
+        "开发",
+        "分析"
+      ],
+      "service": [
+        "代写"
+      ]
+    },
+    "keywords": []
+  }
+]

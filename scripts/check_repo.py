@@ -9,7 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs" / "catalog.json"
 NEEDLES_FILE = ROOT / "docs" / "local" / "pii-needles.md"
-TEXT_SUFFIX = {".md", ".txt", ".json", ".yml", ".yaml", ".html", ".csv", ".xml"}
+TEXT_SUFFIX = {".md", ".txt", ".json", ".yml", ".yaml", ".html", ".xml"}
+# 数据文件不参与自动扫描：爬取到的 CSV 天然含第三方论文作者名，会与词表大量重名。
+# 代价是 CSV 里的个人数据（邮箱、账号）需人工过一眼，见 docs/ingest.md。
+SKIP_SUFFIX = {".csv"}
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "site", "dist", "__pycache__"}
 
 
@@ -112,6 +115,8 @@ def main() -> int:
     else:
         for p in iter_repo_files():
             rel = str(p.relative_to(ROOT))
+            if p.suffix.lower() in SKIP_SUFFIX:
+                continue
             for n in needles:
                 if n in rel:
                     errors.append(f"PII in path `{rel}`: {n}")
