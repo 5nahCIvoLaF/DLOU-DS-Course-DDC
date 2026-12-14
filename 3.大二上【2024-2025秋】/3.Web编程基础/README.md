@@ -27,6 +27,9 @@
 | 2 | 站点源码 | [project/城市介绍网站-源码.zip](project/城市介绍网站-源码.zip) | 70 个文件，仅 HTML/CSS/JS/CSV 与第三方库 |
 | 3 | 答辩 PPT | [project/答辩-城市介绍网站.pptx](project/答辩-城市介绍网站.pptx) | 18 页；封面教师姓名已改英文名，文档属性已清 |
 | 4 | 网站结构图 | [project/网站内容.xmind](project/网站内容.xmind) / [PNG](project/网站内容.png) | XMind 与导出图 |
+| 5 | 期末作业：个人简历网页 | [final/期末作业-个人简历网页.md](final/期末作业-个人简历网页.md) | 7.7KB；4 章 20 图；Bootstrap 5 + 纯 CSS 时间轴 + anime.js；封面与签署栏已去 |
+| — | 期末作业插图 | [final/media/](final/media/) | 20 张：布局、版块、代码与效果 |
+| — | 简历网页内容布局 | [final/内容布局.xmind](final/内容布局.xmind) / [PNG](final/内容布局.png) | XMind 与导出图 |
 
 ## 本仓库有什么
 
