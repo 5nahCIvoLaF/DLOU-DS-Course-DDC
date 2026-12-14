@@ -161,6 +161,12 @@
           "name": "神经网络基础",
           "status": "archived",
           "status_text": "课堂实验 + 基模型说明 + 期末项目书（24 公式 LaTeX）"
+        },
+        {
+          "index": 6,
+          "name": "智慧海洋信息技术",
+          "status": "archived",
+          "status_text": "三份主题作业（GIS 应用场景 / GIS 开发方案 / 矢量数据压缩综述）"
         }
       ]
     },
