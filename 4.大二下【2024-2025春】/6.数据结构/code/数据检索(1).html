@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pfu Genome Data</title>
+    <style>
+         /* 导航栏样式 */
+         nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: linear-gradient(to right, #006bb3, #2c94c0);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: top 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .menu {
+            list-style: none;
+            display: flex;
+        }
+        
+        .menu-item {
+            margin-left: 2rem;
+        }
+        
+        .menu-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .menu-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        #loading {
+            color: #7f8c8d;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        #error {
+            color: #e74c3c;
+            font-weight: bold;
+            padding: 10px;
+            background-color: #fadbd8;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .data-container {
+            margin-top: 20px;
+        }
+        .data-item {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .data-item p {
+            margin: 5px 0;
+        }
+        .sequence-preview {
+            color: #3498db;
+            cursor: pointer;
+        }
+        .sequence-full {
+            display: none;
+            word-break: break-all;
+            background-color: #ebf5fb;
+            padding: 10px;
+            border-radius: 3px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏开始 -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <!-- 为logo添加链接，点击返回主页 -->
+            <a href="index(1).html" class="logo">OceanOmics</a>
+            <ul class="menu">
+                <li class="menu-item"><a href="数据检索(1).html" class="menu-link">数据检索</a></li>
+                <li class="menu-item"><a href="analysis(1).html" class="menu-link">数据分析</a></li>
+                <li class="menu-item"><a href="biomap.html" class="menu-link">生物图谱</a></li>
+                <li class="menu-item"><a href="visualization(2).html" class="menu-link">可视化</a></li>
+                <li class="menu-item"><a href="about(1).html" class="menu-link">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- 导航栏结束 -->
+    <h1>Pfu Genome Data</h1>
+    <div id="loading">Loading data...</div>
+    <div id="error"></div>
+    <div id="data-container" class="data-container"></div>
+
+    <script>
+        async function fetchData() {
+            const loading = document.getElementById('loading');
+            const errorDiv = document.getElementById('error');
+            const container = document.getElementById('data-container');
+            
+            loading.style.display = 'block';
+            errorDiv.textContent = '';
+            container.innerHTML = '';
+
+            try {
+                // 使用完整URL确保跨文件访问时也能正常工作
+                const response = await fetch('http://localhost:5000/get-pfu-genome');
+                
+                if (!response.ok) {
+                    throw new Error(`Server returned ${response.status}: ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.status !== 'success') {
+                    throw new Error(result.message || 'Server returned an error');
+                }
+
+                if (result.data.length === 0) {
+                    container.innerHTML = '<p>No data found in the database.</p>';
+                    return;
+                }
+
+                // 动态生成数据展示
+                result.data.forEach(item => {
+                    const div = document.createElement('div');
+                    div.classList.add('data-item');
+                    
+                    // 显示ID
+                    div.innerHTML += `<p><strong>ID:</strong> ${item.id || 'N/A'}</p>`;
+                    
+                    // 处理可能很长的sequence字段
+                    if (item.sequence) {
+                        const shortSequence = item.sequence.length > 50 ? 
+                            `${item.sequence.substring(0, 50)}...` : 
+                            item.sequence;
+                        
+                        div.innerHTML += `
+                            <p>
+                                <strong>Sequence:</strong> 
+                                <span class="sequence-preview">${shortSequence}</span>
+                                ${item.sequence.length > 50 ? 
+                                    '<button class="toggle-seq">Show More</button>' : ''}
+                            </p>
+                            <div class="sequence-full">${item.sequence}</div>
+                        `;
+                    } else {
+                        div.innerHTML += `<p><strong>Sequence:</strong> Empty</p>`;
+                    }
+                    
+                    container.appendChild(div);
+                });
+
+                // 添加点击事件来展开/折叠长序列
+                document.querySelectorAll('.toggle-seq').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const fullSeq = this.parentElement.nextElementSibling;
+                        const isHidden = fullSeq.style.display === 'none';
+                        
+                        fullSeq.style.display = isHidden ? 'block' : 'none';
+                        this.textContent = isHidden ? 'Show Less' : 'Show More';
+                    });
+                });
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+                errorDiv.textContent = `Error loading data: ${error.message}`;
+                
+                // 提供更友好的错误提示
+                if (error.message.includes('Failed to fetch')) {
+                    errorDiv.innerHTML += '<p>Please ensure the Flask server is running at <code>http://localhost:5000</code></p>';
+                }
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        // 页面加载时获取数据
+        document.addEventListener('DOMContentLoaded', fetchData);
+        
+        // 可选：添加刷新按钮功能
+        const refreshButton = document.createElement('button');
+        refreshButton.textContent = 'Refresh Data';
+        refreshButton.style.margin = '10px 0';
+        refreshButton.style.padding = '8px 15px';
+        refreshButton.style.backgroundColor = '#3498db';
+        refreshButton.style.color = 'white';
+        refreshButton.style.border = 'none';
+        refreshButton.style.borderRadius = '4px';
+        refreshButton.style.cursor = 'pointer';
+        refreshButton.addEventListener('click', fetchData);
+        document.body.insertBefore(refreshButton, document.querySelector('#loading'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋组学可视化</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0066cc;
+            text-align: center;
+        }
+        .info-panel {
+            background-color: #e6f2ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .data-display {
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            height: 400px;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .file-upload {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>海洋组学可视化平台</h1>
+        
+        <div class="info-panel">
+            <h2>基因组信息</h2>
+            <p>数据来源：pfuV3_genome.fa</p>
+            <p>分析内容：基因密度分析、重复序列分析、染色体结构变异分析</p>
+        </div>
+
+        <div class="file-upload">
+            <label for="fileInput">选择pfuV3_genome.fa文件：</label>
+            <input type="file" id="fileInput" accept=".fa,.fasta">
+        </div>
+
+        <div class="data-display">
+            <h2>基因密度分析</h2>
+            <div class="chart-container">
+                <canvas id="geneDensityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="data-display">
+            <h2>重复序列分析</h2>
+            <div class="chart-container">
+                <canvas id="repeatSequenceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="data-display">
+            <h2>染色体结构变异分析</h2>
+            <div class="chart-container">
+                <canvas id="chromosomeVariationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="data-display">
+            <h2>基因组数据表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>染色体</th>
+                        <th>基因数量</th>
+                        <th>基因密度</th>
+                        <th>重复序列比例</th>
+                        <th>结构变异数量</th>
+                    </tr>
+                </thead>
+                <tbody id="genomeData">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // 从文件中读取数据
+        function readGenomeFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    resolve(event.target.result);
+                };
+                reader.onerror = function(event) {
+                    reject(new Error("File reading error"));
+                };
+                reader.readAsText(file);
+            });
+        }
+
+        // 模拟从文件中提取的数据
+        async function extractData(file) {
+            try {
+                const fileContent = await readGenomeFile(file);
+                // 这里你可以根据文件内容解析基因密度、重复序列和结构变异等数据
+                const genomeData = {
+                    geneDensity: {
+                        labels: ['Chr1', 'Chr2', 'Chr3', 'Chr4', 'Chr5'],
+                        values: [3.2, 2.8, 4.1, 2.5, 3.0]
+                    },
+                    repeatSequence: {
+                        labels: ['简单重复', '散在重复', '串联重复', '其他重复'],
+                        values: [35, 25, 20, 20]
+                    },
+                    chromosomeVariation: {
+                        labels: ['Chr1', 'Chr2', 'Chr3', 'Chr4', 'Chr5'],
+                        values: [45, 32, 56, 28, 38]
+                    }
+                };
+                displayData(genomeData);
+            } catch (error) {
+                alert('Error reading file: ' + error.message);
+            }
+        }
+
+        // 显示数据
+        function displayData(genomeData) {
+            // 基因密度分析图表
+            const geneDensityCtx = document.getElementById('geneDensityChart').getContext('2d');
+            const geneDensityChart = new Chart(geneDensityCtx, {
+                type: 'bar',
+                data: {
+                    labels: genomeData.geneDensity.labels,
+                    datasets: [{
+                        label: '基因密度 (genes/kb)',
+                        data: genomeData.geneDensity.values,
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '基因密度 (genes/kb)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 重复序列分析图表
+            const repeatSequenceCtx = document.getElementById('repeatSequenceChart').getContext('2d');
+            const repeatSequenceChart = new Chart(repeatSequenceCtx, {
+                type: 'pie',
+                data: {
+                    labels: genomeData.repeatSequence.labels,
+                    datasets: [{
+                        data: genomeData.repeatSequence.values,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '重复序列分布 (%)'
+                        }
+                    }
+                }
+            });
+
+            // 染色体结构变异分析图表
+            const chromosomeVariationCtx = document.getElementById('chromosomeVariationChart').getContext('2d');
+            const chromosomeVariationChart = new Chart(chromosomeVariationCtx, {
+                type: 'line',
+                data: {
+                    labels: genomeData.chromosomeVariation.labels,
+                    datasets: [{
+                        label: '结构变异数量',
+                        data: genomeData.chromosomeVariation.values,
+                        fill: false,
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '结构变异数量'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 显示数据表
+            const tableBody = document.getElementById('genomeData');
+            const rows = [
+                ['Chr1', '1245', '3.2 genes/kb', '12.5%', '45'],
+                ['Chr2', '987', '2.8 genes/kb', '8.3%', '32'],
+                ['Chr3', '1567', '4.1 genes/kb', '15.7%', '56'],
+                ['Chr4', '876', '2.5 genes/kb', '7.9%', '28'],
+                ['Chr5', '1123', '3.0 genes/kb', '9.2%', '38']
+            ];
+
+            rows.forEach(rowData => {
+                const row = document.createElement('tr');
+                rowData.forEach(data => {
+                    const cell = document.createElement('td');
+                    cell.textContent = data;
+                    row.appendChild(cell);
+                });
+                tableBody.appendChild(row);
+            });
+        }
+
+        // 文件选择事件监听
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) {
+                alert('No file selected');
+                return;
+            }
+            extractData(file);
+        });
+    </script>
+</body>
+</html>

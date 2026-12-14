@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', sans-serif; background-color: #f5f7fa; }
+
+        /* 导航栏样式 */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: linear-gradient(to right, #006bb3, #2c94c0);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: top 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .menu {
+            list-style: none;
+            display: flex;
+        }
+        
+        .menu-item {
+            margin-left: 2rem;
+        }
+        
+        .menu-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .menu-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* 主内容区域样式 */
+        .main-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: auto;
+            margin-top: 60px; /* 确保内容在导航栏下方 */
+        }
+
+        /* 小组成员样式 */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .team-member h2 {
+            margin-bottom: 1rem;
+        }
+
+        .team-member p {
+            margin-bottom: 1rem;
+        }
+
+        /* 脚注样式 */
+        footer {
+            background-color: #4d90ba;
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏开始 -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <!-- 为logo添加链接，点击返回主页 -->
+            <a href="index.html" class="logo">OceanOmics</a>
+            <ul class="menu">
+                <li class="menu-item"><a href="search.html" class="menu-link">数据检索</a></li>
+                <li class="menu-item"><a href="analysis.html" class="menu-link">数据分析</a></li>
+                <li class="menu-item"><a href="biomap.html" class="menu-link">生物图谱</a></li>
+                <li class="menu-item"><a href="visualization.html" class="menu-link">可视化</a></li>
+                <li class="menu-item"><a href="about.html" class="menu-link">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- 导航栏结束 -->
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+        <h1>关于</h1>
+        <p>欢迎来到海洋组学信息管理系统。以下是小组成员的分工信息。</p>
+
+        <!-- 小组成员列表 -->
+        <div class="team-members">
+            <!-- 小组成员1 -->
+            <div class="team-member">
+                <h2>Yue-xin GENG</h2>
+                <p><strong>角色：</strong>组长</p>
+                <p><strong>分工：</strong>负责项目的整体规划、进度管理和团队协调。</p>
+            </div>
+
+            <!-- 小组成员2 -->
+            <div class="team-member">
+                <h2>Hai-yao ZHAO</h2>
+                <p><strong>角色：</strong>组员</p>
+                <p><strong>分工：</strong>负责海洋组学数据的收集、整理和分析。</p>
+            </div>
+
+            <!-- 小组成员3 -->
+            <div class="team-member">
+                <h2>Zhi-ying WANG</h2>
+                <p><strong>角色：</strong>组员</p>
+                <p><strong>分工：</strong>负责系统的前端界面设计和开发。</p>
+            </div>
+
+            <!-- 小组成员4 -->
+            <div class="team-member">
+                <h2>Ding-qi ZHANG</h2>
+                <p><strong>角色：</strong>组员</p>
+                <p><strong>分工：</strong>负责系统的后端开发和数据库管理。</p>
+            </div>
+
+            <!-- 小组成员5 -->
+            <div class="team-member">
+                <h2>李天佳</h2>
+                <p><strong>角色：</strong>组员</p>
+                <p><strong>分工：</strong>负责生物信息学分析和基因组学研究。</p>
+            </div>
+
+            <!-- 小组成员6 -->
+            <div class="team-member">
+                <h2>魏卓群</h2>
+                <p><strong>角色：</strong>组员</p>
+                <p><strong>分工：</strong>负责系统的测试和质量保证。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚注 -->
+    <footer>
+        <p>&copy; 2025 海洋组学信息管理系统</p>
+        <p>联系我们：<a href="mailto:info@oceanomics.com">info@oceanomics.com</a></p>
+        <p>更多内容：<a href="#">隐私政策</a> | <a href="#">使用条款</a></p>
+    </footer>
+
+    <script>
+        // 导航栏隐藏和显示逻辑
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > lastScrollTop) {
+                // 向下滑动
+                navbar.style.top = '-60px'; // 隐藏导航栏
+            } else {
+                // 向上滑动
+                navbar.style.top = '0'; // 显示导航栏
+            }
+
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>

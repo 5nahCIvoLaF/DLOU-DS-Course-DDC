@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋组学数据分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0066cc;
+            text-align: center;
+        }
+        .info-panel {
+            background-color: #e6f2ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .data-display {
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            height: 400px;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>海洋组学数据分析平台</h1>
+        
+        <!-- 信息面板 -->
+        <div class="info-panel">
+            <h2>数据分析概览</h2>
+            <p>当前分析基于基因组文件 <strong id="genome-file-name">pfuV3_genome.fa</strong></p>
+            <p>读取的序列数量: <strong id="sequence-count">0</strong></p>
+        </div>
+
+        <!-- 数据表格展示 -->
+        <div class="data-display">
+            <h2>序列信息</h2>
+            <table id="sequence-table">
+                <thead>
+                    <tr>
+                        <th>序列编号</th>
+                        <th>序列头信息</th>
+                        <th>序列长度</th>
+                        <th>聚类结果</th>
+                    </tr>
+                </thead>
+                <tbody id="sequence-data">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- K-Means 聚类可视化 -->
+        <div class="data-display">
+            <h2>K-Means 聚类分析</h2>
+            <div class="chart-container">
+                <canvas id="kmeans-chart"></canvas>
+            </div>
+            <div class="info-panel">
+                <h3>聚类中心</h3>
+                <p id="cluster-centers-info"></p>
+            </div>
+        </div>
+
+        <!-- 层次聚类可视化 -->
+        <div class="data-display">
+            <h2>层次聚类分析</h2>
+            <div class="chart-container">
+                <canvas id="hierarchical-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- K-mer 频率矩阵可视化 -->
+        <div class="data-display">
+            <h2>K-mer 频率矩阵</h2>
+            <div class="chart-container">
+                <canvas id="kmer-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟从后端获取的数据
+        let data = {
+            sequenceCount: 0,
+            headers: [],
+            sequences: [],
+            kmerFrequencies: [],
+            scaledData: [],
+            clusters: [],
+            clusterCenters: []
+        };
+
+        // 模拟数据
+        function fetchBackendData() {
+            data = {
+                sequenceCount: 10,
+                headers: ['Seq1', 'Seq2', 'Seq3', 'Seq4', 'Seq5', 'Seq6', 'Seq7', 'Seq8', 'Seq9', 'Seq10'],
+                clusters: [0, 1, 0, 2, 1, 0, 2, 1, 0, 2],
+                clusterCenters: [[0.1, 0.2], [0.5, 0.6], [0.8, 0.9]],
+                scaledData: [
+                    [0.1, 0.2], [0.3, 0.4], [0.15, 0.25], [0.7, 0.8], [0.6, 0.7],
+                    [0.2, 0.3], [0.85, 0.95], [0.55, 0.65], [0.25, 0.35], [0.9, 0.95]
+                ],
+                kmerFrequencies: Array(10).fill().map(() => Array(10).fill().map(() => Math.random()))
+            };
+            
+            // 添加序列长度数据
+            data.sequences = ['ATCG', 'ATCGTA', 'CGAT', 'TAACG', 'CGTAG', 'ATCGA', 'GCTA', 'CGATG', 'ATGCA', 'GATCG'];
+            
+            renderData();
+        }
+
+        // 渲染数据到前端
+        function renderData() {
+            // 更新基本信息
+            document.getElementById('sequence-count').textContent = data.sequenceCount;
+            
+            // 填充序列信息表格
+            const tableBody = document.getElementById('sequence-data');
+            tableBody.innerHTML = '';
+            
+            data.headers.forEach((header, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${header}</td>
+                    <td>${data.sequences[index].length}</td>
+                    <td>Cluster ${data.clusters[index]}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            // 渲染 K-Means 聚类图表
+            renderKMeansChart();
+            
+            // 显示聚类中心信息
+            document.getElementById('cluster-centers-info').textContent = 
+                `聚类中心 (3个聚类):\n${data.clusterCenters.map((center, i) => `Cluster ${i}: [${center.join(', ')}]`).join('\n')}`;
+            
+            // 渲染层次聚类图表
+            renderHierarchicalChart();
+            
+            // 渲染 K-mer 频率矩阵图表
+            renderKmerFrequencyChart();
+        }
+
+        // 渲染 K-Means 聚类图表
+        function renderKMeansChart() {
+            const ctx = document.getElementById('kmeans-chart').getContext('2d');
+            
+            // 准备数据
+            const x = data.scaledData.map(point => point[0]);
+            const y = data.scaledData.map(point => point[1]);
+            
+            // 创建图表
+            new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: data.clusters.map((cluster, index) => ({
+                        label: `Cluster ${cluster}`,
+                        data: [{ x: x[index], y: y[index] }],
+                        backgroundColor: `hsl(${cluster * 120}, 70%, 60%)`,
+                        pointRadius: 6
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'K-Means 聚类结果'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '特征 1'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '特征 2'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 渲染层次聚类图表
+        function renderHierarchicalChart() {
+            const ctx = document.getElementById('hierarchical-chart').getContext('2d');
+            
+            // 准备数据 (模拟层次聚类数据)
+            const labels = data.headers;
+            const hierarchicalData = [0.1, 0.2, 0.15, 0.3, 0.25, 0.1, 0.35, 0.3, 0.15, 0.2];
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '层次聚类距离',
+                        data: hierarchicalData,
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '层次聚类分析'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '序列索引'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '聚类距离'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 渲染 K-mer 频率矩阵图表
+        function renderKmerFrequencyChart() {
+            const ctx = document.getElementById('kmer-chart').getContext('2d');
+            
+            // 准备数据
+            const kmerCountToShow = 10;
+            const labels = Array.from({length: kmerCountToShow}, (_, i) => `k-mer ${i+1}`);
+            const datasets = data.kmerFrequencies.map((frequencies, index) => ({
+                label: `序列 ${index + 1}`,
+                data: frequencies.slice(0, kmerCountToShow),
+                borderColor: `hsl(${index * 360 / data.sequenceCount}, 70%, 60%)`,
+                borderWidth: 1,
+                fill: false
+            }));
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'K-mer 频率矩阵'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'k-mer 索引'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '频率'
+                            },
+                            suggestedMin: 0
+                        }
+                    }
+                }
+            });
+        }
+
+        // 页面加载完成后获取并渲染数据
+        window.onload = fetchBackendData;
+    </script>
+</body>
+</html>

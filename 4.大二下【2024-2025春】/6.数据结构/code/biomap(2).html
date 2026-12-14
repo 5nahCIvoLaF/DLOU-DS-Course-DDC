@@ -1,0 +1,555 @@
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f8ff;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #006699;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.visualization-area {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    margin-bottom: 30px;
+}
+
+.chart-title {
+    font-size: 1.3rem;
+    color: #006699;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.chart-description {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid #ddd;
+    margin-top: 30px;
+}
+
+.footer-links a {
+    color: #006699;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* 图表自适应样式 */
+#genome-length-chart,
+#base-composition-chart,
+#gene-location-chart {
+    width: 100%;
+    height: 300px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    #genome-length-chart,
+    #base-composition-chart,
+    #gene-location-chart {
+        height: 250px;
+    }
+}
+
+/* 基因位置交互样式 */
+.gene-marker {
+    fill: #ff6b6b;
+    cursor: pointer;
+    transition: fill 0.3s;
+}
+
+.gene-marker:hover {
+    fill: #ff3333;
+}
+
+.gene-info {
+    display: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: absolute;
+    z-index: 10;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+</style>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>海洋生物基因组图谱</h1>
+            <p>探索海洋生物的基因奥秘，可视化展示基因组长度、碱基组成及基因位置分布</p>
+        </header>
+
+        <section class="visualization-area">
+            <div class="chart-container">
+                <h2 class="chart-title">基因组长度分析</h2>
+                <p class="chart-description">展示不同样本基因组的长度分布，帮助理解基因组大小差异</p>
+                <div id="genome-length-chart"></div>
+            </div>
+
+            <div class="chart-container">
+                <h2 class="chart-title">碱基组成分析</h2>
+                <p class="chart-description">展示主要碱基(A, T, C, G)在基因组中的比例分布</p>
+                <div id="base-composition-chart"></div>
+            </div>
+
+            <div class="chart-container">
+                <h2 class="chart-title">基因位置分布</h2>
+                <p class="chart-description">可视化基因在基因组中的位置分布，以及基因间的相对关系</p>
+                <div id="gene-location-chart"></div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#" onclick="return false;">关于我们</a>
+                <a href="#" onclick="return false;">数据来源</a>
+                <a href="#" onclick="return false;">使用说明</a>
+                <a href="#" onclick="return false;">联系方式</a>
+            </div>
+            <p>&copy; 2023 海洋生物基因组图谱项目 | 所有数据仅用于科研展示，未经授权请勿商用</p>
+        </footer>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script>
+        // 模拟基因组数据 (实际应用中从后端API获取)
+        const genomeData = {
+            recordLengths: [
+                { id: 'Sample 1', length: 4800000 },
+                { id: 'Sample 2', length: 3500000 },
+                { id: 'Sample 3', length: 5200000 }
+            ],
+            baseComposition: {
+                A: 1250000,
+                T: 1180000,
+                C: 1070000,
+                G: 1300000
+            },
+            genePositions: [
+                { id: 'Gene1', start: 100000, end: 150000, function: '代谢相关', length: 50000 },
+                { id: 'Gene2', start: 300000, end: 380000, function: '生殖相关', length: 80000 },
+                { id: 'Gene3', start: 500000, end: 550000, function: '免疫相关', length: 50000 },
+                { id: 'Gene4', start: 700000, end: 750000, function: '结构蛋白', length: 50000 },
+                { id: 'Gene5', start: 900000, end: 980000, function: '信号传导', length: 80000 }
+            ],
+            genomeLength: 5000000 // 基因组总长度
+        };
+
+        // 图表1: 基因组长度柱状图
+        const genomeLengthChart = document.getElementById('genome-length-chart');
+        drawGenomeLengthChart(genomeData.recordLengths);
+
+        // 图表2: 碱基组成饼图
+        const baseCompositionChart = document.getElementById('base-composition-chart');
+        drawBaseCompositionChart(genomeData.baseComposition);
+
+        // 图表3: 基因位置基因组图谱
+        const geneLocationChart = document.getElementById('gene-location-chart');
+        drawGeneLocationChart(
+            genomeData.genePositions,
+            genomeData.genomeLength
+        );
+
+        // 绘制基因组长度柱状图
+        function drawGenomeLengthChart(data) {
+            const margin = { top: 20, right: 30, bottom: 40, left: 60 };
+            const width = genomeLengthChart.clientWidth - margin.left - margin.right;
+            const height = genomeLengthChart.clientHeight - margin.top - margin.bottom;
+
+            const svg = d3.select(genomeLengthChart)
+                .append('svg')
+                .attr('width', width + margin.left + margin.right)
+                .attr('height', height + margin.top + margin.bottom)
+                .append('g')
+                .attr('transform', `translate(${margin.left},${margin.top})`);
+
+            // X轴比例尺
+            const x = d3.scaleBand()
+                .domain(data.map(d => d.id))
+                .range([0, width])
+                .padding(0.3);
+
+            // Y轴比例尺
+            const y = d3.scaleLinear()
+                .domain([0, d3.max(data, d => d.length)])
+                .range([height, 0]);
+
+            // 添加X轴
+            svg.append('g')
+                .attr('transform', `translate(0,${height})`)
+                .call(d3.axisBottom(x))
+                .selectAll('text')
+                .attr('transform', 'rotate(-45)')
+                .style('text-anchor', 'end')
+                .attr('dx', '-.8em')
+                .attr('dy', '.15em');
+
+            // 添加Y轴
+            svg.append('g')
+                .call(d3.axisLeft(y).ticks(5));
+
+            // 添加Y轴标签
+            svg.append('text')
+                .attr('transform', 'rotate(-90)')
+                .attr('y', -margin.left + 20)
+                .attr('x', -height / 2)
+                .attr('text-anchor', 'middle')
+                .text('基因组长度 (bp)');
+
+            // 绘制柱状图
+            svg.selectAll('rect')
+                .data(data)
+                .enter()
+                .append('rect')
+                .attr('x', d => x(d.id))
+                .attr('y', d => y(d.length))
+                .attr('width', x.bandwidth())
+                .attr('height', d => height - y(d.length))
+                .attr('fill', '#1f77b4');
+
+            // 添加顶部值标签
+            svg.selectAll('.value-label')
+                .data(data)
+                .enter()
+                .append('text')
+                .attr('class', 'value-label')
+                .attr('x', d => x(d.id) + x.bandwidth() / 2)
+                .attr('y', d => y(d.length) - 5)
+                .attr('text-anchor', 'middle')
+                .text(d => Math.floor(d.length / 1000) + 'k')
+                .style('font-size', '12px')
+                .style('fill', '#333');
+        }
+
+        // 绘制碱基组成饼图
+        function drawBaseCompositionChart(data) {
+            const margin = { top: 20, right: 20, bottom: 20, left: 20 };
+            const width = baseCompositionChart.clientWidth - margin.left - margin.right;
+            const height = baseCompositionChart.clientHeight - margin.top - margin.bottom;
+            const radius = Math.min(width, height) / 2;
+
+            const svg = d3.select(baseCompositionChart)
+                .append('svg')
+                .attr('width', width + margin.left + margin.right)
+                .attr('height', height + margin.top + margin.bottom)
+                .append('g')
+                .attr('transform', `translate(${width / 2 + margin.left},${height / 2 + margin.top})`);
+
+            // 计算总和
+            const total = Object.values(data).reduce((sum, value) => sum + value, 0);
+
+            // 准备饼图数据
+            const pieData = Object.entries(data).map(([key, value]) => ({
+                base: key,
+                count: value,
+                percentage: (value / total * 100).toFixed(1)
+            }));
+
+            // 创建饼图比例尺
+            const color = d3.scaleOrdinal()
+                .domain(pieData.map(d => d.base))
+                .range(['#ff7f0e', '#2ca02c', '#d62728', '#9467bd']);
+
+            // 创建饼图生成器
+            const pie = d3.pie()
+                .value(d => d.count)
+                .sort(null);
+
+            // 创建弧生成器
+            const arc = d3.arc()
+                .innerRadius(0)
+                .outerRadius(radius);
+
+            // 创建外部弧标记生成器（用于标签）
+            const outerArc = d3.arc()
+                .innerRadius(radius * 1.1)
+                .outerRadius(radius * 1.1);
+
+            // 绘制饼图
+            const arcs = svg.selectAll('.arc')
+                .data(pie(pieData))
+                .enter()
+                .append('g')
+                .attr('class', 'arc');
+
+            arcs.append('path')
+                .attr('d', arc)
+                .attr('fill', d => color(d.data.base));
+
+            // 添加标签
+            const labels = svg.selectAll('.label')
+                .data(pie(pieData))
+                .enter()
+                .append('text')
+                .attr('class', 'label')
+                .attr('transform', d => {
+                    const pos = outerArc.centroid(d);
+                    const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2;
+                    pos[0] = radius * 0.95 * (midAngle < Math.PI ? 1 : -1);
+                    return `translate(${pos})`;
+                })
+                .style('text-anchor', d => {
+                    const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2;
+                    return midAngle < Math.PI ? 'start' : 'end';
+                })
+                .attr('dy', '.35em')
+                .text(d => `${d.data.base} (${d.data.percentage}%)`);
+
+            // 添加连接线
+            arcs.append('polyline')
+                .attr('points', d => {
+                    const pos = outerArc.centroid(d);
+                    const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2;
+                    pos[0] = radius * 0.95 * (midAngle < Math.PI ? 1 : -1);
+                    return [arc.centroid(d), outerArc.centroid(d), pos];
+                })
+                .style('fill', 'none')
+                .style('stroke', '#999')
+                .style('stroke-width', '1px')
+                .style('opacity', '0.5');
+
+            // 图例
+            const legend = svg.selectAll('.legend')
+                .data(pieData)
+                .enter()
+                .append('g')
+                .attr('class', 'legend')
+                .attr('transform', (d, i) => `translate(-80, ${i * 25 - pieData.length * 12})`);
+
+            legend.append('rect')
+                .attr('width', 15)
+                .attr('height', 15)
+                .attr('fill', d => color(d.base));
+
+            legend.append('text')
+                .attr('x', 21)
+                .attr('y', 12.5)
+                .text(d => `${d.base}: ${d.percentage}%`);
+        }
+
+        // 绘制基因位置基因组图谱
+        function drawGeneLocationChart(genes, genomeLength) {
+            const margin = { top: 20, right: 30, bottom: 40, left: 60 };
+            const width = geneLocationChart.clientWidth - margin.left - margin.right;
+            const height = geneLocationChart.clientHeight - margin.top - margin.bottom;
+
+            const svg = d3.select(geneLocationChart)
+                .append('svg')
+                .attr('width', width + margin.left + margin.right)
+                .attr('height', height + margin.top + margin.bottom)
+                .append('g')
+                .attr('transform', `translate(${margin.left},${margin.top})`);
+
+            // X轴比例尺
+            const x = d3.scaleLinear()
+                .domain([0, genomeLength])
+                .range([0, width]);
+
+            // Y轴比例尺 (简单固定比例)
+            const y = d3.scaleBand()
+                .domain(genes.map(d => d.id))
+                .range([0, height])
+                .padding(0.1);
+
+            // 添加X轴
+            svg.append('g')
+                .attr('transform', `translate(0,${height})`)
+                .call(d3.axisBottom(x).ticks(10).tickFormat(d3.format("d")));
+
+            // 添加X轴标签
+            svg.append('text')
+                .attr('text-anchor', 'middle')
+                .attr('x', width / 2)
+                .attr('y', height + margin.bottom - 10)
+                .text('基因组位置 (bp)');
+
+            // 添加基因组背景线
+            svg.append('line')
+                .attr('x1', 0)
+                .attr('y1', height / 2)
+                .attr('x2', width)
+                .attr('y2', height / 2)
+                .style('stroke', '#ccc')
+                .style('stroke-width', 1);
+
+            // 添加基因标记和交互
+            const geneMarkers = svg.selectAll('.gene-marker')
+                .data(genes)
+                .enter()
+                .append('g')
+                .attr('class', 'gene-marker')
+                .attr('transform', d => `translate(${x(d.start)},${height / 2})`)
+                .on('mouseover', showGeneInfo)
+                .on('mouseout', hideGeneInfo)
+                .on('click', highlightGene);
+
+            // 添加基因矩形
+            geneMarkers.append('rect')
+                .attr('x', 0)
+                .attr('y', -10)
+                .attr('width', d => x(d.end) - x(d.start))
+                .attr('height', 20)
+                .attr('fill', '#4CAF50')
+                .attr('stroke', '#333')
+                .attr('stroke-width', 1)
+                .attr('rx', 3)
+                .attr('ry', 3);
+
+            // 添加基因ID文本
+            geneMarkers.append('text')
+                .attr('x', d => (x(d.end) - x(d.start)) / 2)
+                .attr('y', 5)
+                .attr('text-anchor', 'middle')
+                .text(d => d.id)
+                .style('fill', 'white')
+                .style('font-size', '10px');
+
+            // 创建基因信息框
+            const geneInfo = svg.append('g')
+                .attr('class', 'gene-info');
+
+            // 添加基因信息框矩形
+            geneInfo.append('rect')
+                .attr('rx', 5)
+                .attr('ry', 5)
+                .attr('fill', 'white')
+                .attr('stroke', '#333')
+                .style('pointer-events', 'none');
+
+            // 添加基因信息文本
+            geneInfo.append('text')
+                .style('pointer-events', 'none');
+
+            // 显示基因信息
+            function showGeneInfo(event, d) {
+                const infoBox = geneInfo.select('rect');
+                const infoText = geneInfo.select('text');
+
+                // 设置信息框位置
+                const position = d3.pointer(event, svg.node());
+                geneInfo.attr('transform', `translate(${position[0] + 10},${position[1] - 40})`);
+
+                // 更新文本内容
+                infoText.text(`${d.id}\n位置: ${d.start}-${d.end} (${d.length} bp)\n功能: ${d.function}`);
+
+                // 计算文本尺寸并更新框大小
+                const textNode = infoText.node();
+                const textBBox = textNode.getBBox();
+                const textWidth = textBBox.width + 20;
+                const textHeight = textBBox.height + 10;
+                infoBox.attr('width', textWidth)
+                    .attr('height', textHeight);
+
+                // 显示信息框
+                geneInfo.style('display', 'block');
+            }
+
+            // 隐藏基因信息
+            function hideGeneInfo() {
+                geneInfo.style('display', 'none');
+            }
+
+            // 高亮基因
+            function highlightGene(event, d) {
+                // 取消所有高亮
+                svg.selectAll('.gene-highlight')
+                    .remove();
+
+                // 高亮当前基因
+                svg.append('rect')
+                    .attr('class', 'gene-highlight')
+                    .attr('x', x(d.start))
+                    .attr('y', 0)
+                    .attr('width', x(d.end) - x(d.start))
+                    .attr('height', height)
+                    .attr('fill', 'none')
+                    .attr('stroke', '#ff6b6b')
+                    .attr('stroke-width', 3)
+                    .attr('stroke-dasharray', '5,5')
+                    .lower();
+
+                // 添加基因详情面板
+                const detailPanel = svg.append('g')
+                    .attr('class', 'gene-detail')
+                    .attr('transform', `translate(${width/2 - 150},${height + 20})`);
+
+                detailPanel.append('rect')
+                    .attr('width', 300)
+                    .attr('height', 100)
+                    .attr('fill', 'white')
+                    .attr('stroke', '#333')
+                    .attr('stroke-width', 1)
+                    .attr('rx', 5)
+                    .attr('ry', 5);
+
+                detailPanel.append('text')
+                    .attr('x', 15)
+                    .attr('y', 25)
+                    .text(`${d.id} 详细信息`)
+                    .style('font-weight', 'bold');
+
+                detailPanel.append('text')
+                    .attr('x', 30)
+                    .attr('y', 50)
+                    .text(`位置: ${d.start}-${d.end} (${d.length} bp)`);
+
+                detailPanel.append('text')
+                    .attr('x', 30)
+                    .attr('y', 80)
+                    .text(`功能: ${d.function}`);
+
+                // 添加关闭按钮
+                detailPanel.append('text')
+                    .attr('x', 275)
+                    .attr('y', 25)
+                    .text('×')
+                    .style('cursor', 'pointer')
+                    .style('font-weight', 'bold')
+                    .on('click', function() {
+                        d3.select(this.parentNode.parentNode).remove();
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

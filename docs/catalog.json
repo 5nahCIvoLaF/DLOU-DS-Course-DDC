@@ -116,6 +116,12 @@
           "name": "数据库原理",
           "status": "archived",
           "status_text": "实验报告（E-R 设计 + SQL 定义/查询/更新）"
+        },
+        {
+          "index": 6,
+          "name": "数据结构",
+          "status": "archived",
+          "status_text": "5 次实验报告 + 课程设计（海洋组学系统）+ 答辩 PPT"
         }
       ]
     },
