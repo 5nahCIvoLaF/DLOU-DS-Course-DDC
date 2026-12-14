@@ -24,7 +24,8 @@
 | 1 | 个人实验报告（累积最终版） | [lab/实验报告-算法设计与分析.md](lab/实验报告-算法设计与分析.md) | 25.9KB；31 小节、5 图、4 段 C 代码、2 公式（LaTeX） |
 | 2 | 期末小组作业 | [lab/期末小组作业-迷宫电脑鼠仿真.md](lab/期末小组作业-迷宫电脑鼠仿真.md) | 15.3KB；22 小节、4 图、3 公式；**小组名单整节删除** |
 | — | 报告插图 | [lab/media/](lab/media/) | 9 张：流程图、系统界面、寻路结果、性能统计 |
-| — | 算法流程图源文件 | [lab/diagrams/](lab/diagrams/) | 二分查找、归并排序 Merge / 主流程（`.vsdx`）+ 软件架构图（`.eddx`） |
+| — | 算法流程图源文件 | [lab/diagrams/](lab/diagrams/) | 二分查找、归并排序 Merge / 主流程、自然数累加、阶乘、xy 判定、数组求和（`.vsdx`）+ 软件架构图（`.eddx`） |
+| 5 | 课堂作业：算法伪代码 | [homework/算法伪代码作业.md](homework/算法伪代码作业.md) | 最大公约数伪代码 + 自然数累加流程图 |
 | 3 | 项目代码 | [code/代码文件.zip](code/代码文件.zip) | 83KB |
 | 4 | 答辩 PPT | [slides/实验报告答辩PPT.pptx](slides/实验报告答辩PPT.pptx) | 7 页；已移除 47MB 嵌入字体，3.2MB |
 | — | 答辩 PPT 导出图 | [slides/ppt-export/](slides/ppt-export/) | 7 张内容页（封面页含组员与教师姓名，未收录） |
