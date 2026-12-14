@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -13,6 +14,8 @@ TEXT_SUFFIX = {".md", ".txt", ".json", ".yml", ".yaml", ".html", ".xml"}
 # 数据文件不参与自动扫描：爬取到的 CSV 天然含第三方论文作者名，会与词表大量重名。
 # 代价是 CSV 里的个人数据（邮箱、账号）需人工过一眼，见 docs/ingest.md。
 SKIP_SUFFIX = {".csv"}
+# 参考文献类型标记：[J] [J/OL] [C] [M] [D] 等
+REF_MARK = re.compile(r"\[[JCMD]")
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "site", "dist", "__pycache__"}
 
 
@@ -124,8 +127,14 @@ def main() -> int:
             if p.suffix.lower() in TEXT_SUFFIX:
                 text = raw.decode("utf-8", errors="replace")
                 for n in needles:
-                    if n in text:
-                        errors.append(f"PII in `{rel}`: {n}")
+                    if n not in text:
+                        continue
+                    # 参考文献行豁免：引用第三方论文时出现同名作者属正常情况
+                    # 文献类型标记可能是 [J]、[J/OL]、[C] 等，用前缀模式匹配
+                    hits = [ln for ln in text.splitlines() if n in ln]
+                    if hits and all(REF_MARK.search(ln) for ln in hits):
+                        continue
+                    errors.append(f"PII in `{rel}`: {n}")
             else:
                 for n in needles:
                     b = n.encode("utf-8")
