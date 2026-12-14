@@ -27,6 +27,7 @@
 | — | 报告插图 | [lab/media/](lab/media/) | 21 张（`se-fig*` 个人 / `grp-fig*` 小组） |
 | — | Visio 源文件 | [lab/diagrams/](lab/diagrams/) | 个人 7 个 `.vsdx` |
 | — | 小组绘图源文件 | [lab/diagrams/group/](lab/diagrams/group/) | 7 个（ER 图、顺序图、甘特图 `.vsdx`/`.eddx`、架构图等） |
+| 3 | 问答作业：可行性与项目计划 | [homework/问答作业-可行性与项目计划.md](homework/问答作业-可行性与项目计划.md) | 7 个问答：可行性研究任务、技术/操作/经济可行性、软件成本估算、研究步骤、与开发计划的区别 |
 
 ## 本仓库有什么
 
