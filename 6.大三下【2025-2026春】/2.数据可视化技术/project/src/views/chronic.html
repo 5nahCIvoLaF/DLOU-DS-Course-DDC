@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>2025年度财务报表</title>
+    <link href="../styles/common.css" rel="stylesheet">
+    <link href="../styles/bootstrap.min.css" rel="stylesheet">
+    <link href="../styles/bootstrap-table.css" rel="stylesheet">
+    <link href="../styles/pagination.css" rel="stylesheet">
+    <script src="../scripts/Plugin/jquery-3.3.1.min.js"></script>
+    <script src="../scripts/Plugin/echarts.min.js"></script>
+    <script src="../scripts/Plugin/jquery.pagination.min.js"></script>
+    <script src="../scripts/common.js"></script>
+    <script src="../scripts/chronic.js"></script>
+</head>
+<body>
+<!--顶部-->
+<header class="header left">
+    <div class="left nav">
+        <ul>
+            <li><i class="nav_1"></i><a href="index.html">经营概览</a> </li>
+            <li><i class="nav_2"></i><a href="quota.html">指标分析</a> </li>
+            <li><i class="nav_3"></i><a href="trend.html">趋势分析</a> </li>
+            <li class="nav_active"><i class="nav_4"></i><a href="chronic.html">财务报表</a> </li>
+          </ul>
+    </div>
+    <div class="header_center left" style="position:relative">
+        <h2><strong>2025年度公司财务报表</strong></h2>
+
+    </div>
+    <div class="right nav text_right">
+        <ul>
+
+        </ul>
+    </div>
+
+</header>
+<!--内容部分-->
+<div class="con left" style="width: 98%;margin-left: 1%;margin-bottom: 25px;">
+
+    <input type="text" placeholder="请输入部门名称或编号" style="width: 180px;height: 28px;border-radius: 3px;text-indent: 1em;border: 1px solid#4b8df8;color: #fff;" /><button class="btn btn-primary btn-sm" style="margin-left:20px"><span class="glyphicon glyphicon-search"></span>查询</button>
+
+    <div class="div_any_child">
+          <div class="table_p" style="height: 96%;margin-top: 20px;">
+              <table>
+                  <thead><tr>
+                      <th>序号</th>
+                      <th>部门名称</th>
+                      <th>营业收入(万元)</th>
+                      <th>营业成本(万元)</th>
+                      <th>净利润(万元)</th>
+                      <th>操作</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr><td>1</td><td>研发部</td><td>4,250</td><td>2,850</td><td>1,400</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>2</td><td>销售部</td><td>3,680</td><td>2,280</td><td>1,400</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>3</td><td>市场部</td><td>2,580</td><td>1,580</td><td>1,000</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>4</td><td>人力资源部</td><td>1,120</td><td>720</td><td>400</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>5</td><td>财务部</td><td>580</td><td>320</td><td>260</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>6</td><td>运营部</td><td>370</td><td>188</td><td>182</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>7</td><td>行政部</td><td>450</td><td>280</td><td>170</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>8</td><td>技术部</td><td>320</td><td>195</td><td>125</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>9</td><td>客服部</td><td>280</td><td>165</td><td>115</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  <tr><td>10</td><td>采购部</td><td>250</td><td>140</td><td>110</td><td><button class="btn btn-primary btn-sm">查看</button></td></tr>
+                  </tbody>
+              </table>
+          </div>
+          <div class="box">
+              <div id="pagination" class="page fl"></div>
+          </div>
+        </div>
+
+
+    </div>
+</div>
+
+<!-- 版权信息 -->
+<div class="copyright">
+    <p class="copyright-info">作者：Yue-xin GENG | 专业：大数据专业</p>
+</div>
+
+</body>
+</html>

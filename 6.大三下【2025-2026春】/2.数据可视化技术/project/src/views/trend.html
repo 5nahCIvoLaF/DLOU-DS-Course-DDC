@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>2025年度趋势分析</title>
+    <link href="../styles/common.css" rel="stylesheet">
+    <script src="../scripts/Plugin/jquery-3.3.1.min.js"></script>
+    <script src="../scripts/Plugin/echarts.min.js"></script>
+    <script src="../scripts/common.js"></script>
+    <script src="../scripts/trend.js"></script>
+</head>
+<body>
+<!--顶部-->
+<header class="header left">
+  <div class="left nav">
+      <ul>
+          <li><i class="nav_1"></i><a href="index.html">经营概览</a> </li>
+          <li><i class="nav_2"></i><a href="quota.html">指标分析</a> </li>
+          <li class="nav_active"><i class="nav_3"></i><a href="trend.html">趋势分析</a> </li>
+          <li><i class="nav_4"></i><a href="chronic.html">财务报表</a> </li>
+          </ul>
+  </div>
+    <div class="header_center left" style="position:relative">
+  
+        <h2><strong>2025年度公司经营趋势分析</strong></h2>
+
+    </div>
+    <div class="right nav text_right">
+        <ul>
+
+        </ul>
+    </div>
+
+</header>
+<!--内容部分-->
+<div class="con left" style="width:50%;">
+    <!--统计分析图-->
+    <div class="div_any">
+        <div class="left div_any01" style="width:100%;">
+            <div class="div_any_child" style="width:98%;position:relative;height: 420px;">
+                <div class="div_any_title"><img src="../images/title_13.png">年度营收趋势</div>
+                <div id="histogramChart1"  style="width: 45%;display: inline-block;height: 400px;margin-top: 15px;"></div>
+                <div id="lineChart1"  style="width: 52%;height: 66%;display: inline-block;"></div>
+                <div style="width: 50%;height: 20%;display: inline-block;color:red;position: absolute;right: 2%;top: 8%;">
+                  <div style="display: inline-block;width:33%;text-align:center;">
+                    <div style="color:#fff;font-size: 18px;line-height: 32px;">年度营收</div>
+                    <div style="color:#87cefa;font-size: 30px;line-height: 42px;">12,580万</div>
+                  </div><div style="display: inline-block;width:33%;text-align:center;">
+                    <div style="color:#fff;font-size: 18px;line-height: 32px;">同比增长率</div>
+                    <div style="color:#32cd32;font-size: 30px;line-height: 42px;">+18.6%</div>
+                  </div><div style="display: inline-block;width:33%;text-align:center;">
+                    <div style="color:#fff;font-size: 18px;line-height: 32px;">环比增长率</div>
+                    <div style="color:#ff7f50;font-size: 30px;line-height: 42px;">+5.3%</div>
+                  </div>
+                </div>
+            </div>
+        </div>
+        <div class="left div_any01" style="width:48%;">
+          <div class="div_any_child" style="height: 420px;">
+              <div class="div_any_title"><img src="../images/title_14.png">各部门贡献度</div>
+              <p id="histogramChart2" class="p_chart" style="height: 400px;"></p>
+
+          </div>
+        </div>
+          <div class="left div_table_box" style="width: 48%;">
+              <div class="div_any_child" style="height: 420px;">
+                  <div class="div_any_title"><img src="../images/title_16.png">经营预警</div>
+                  <div class="table_p">
+                      <table>
+                          <thead><tr>
+                              <th>序号</th>
+                              <th>预警内容</th>
+                              <th>时间</th>
+                          </tr>
+                          </thead>
+                          <tbody>
+                          <tr><td>1</td><td>销售部Q4目标达成率:85%</td><td>2025-01-05</td></tr>
+                          <tr><td>2</td><td>研发成本超预算:12%</td><td>2025-01-03</td></tr>
+                          <tr><td>3</td><td>市场部费用增长过快</td><td>2025-01-01</td></tr>
+                          <tr><td>4</td><td>人力资源成本优化建议</td><td>2024-12-29</td></tr>
+                          <tr><td>5</td><td>运营效率提升明显</td><td>2024-12-27</td></tr>
+                          <tr><td>6</td><td>财务费用控制良好</td><td>2024-12-25</td></tr>
+                          <tr><td>7</td><td>净利润率稳步增长</td><td>2024-12-23</td></tr>
+                          <tr><td>8</td><td>成本结构持续优化</td><td>2024-12-21</td></tr>
+                          <tr><td>9</td><td>现金流状况良好</td><td>2024-12-20</td></tr>
+                          </tbody>
+                      </table>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+</div>
+<div class="con right" style="width:50%;">
+  <div class="div_any">
+      <div class="left div_any01" style="width:100%;">
+          <div class="div_any_child" style="width:98%;position:relative;height: 420px;">
+              <div class="div_any_title"><img src="../images/title_17.png">利润趋势分析</div>
+              <div id="histogramChart3"  style="width: 45%;display: inline-block;height: 400px;margin-top: 15px;"></div>
+              <div id="lineChart2"  style="width: 52%;height: 90%;display: inline-block;"></div>
+          </div>
+      </div>
+      <div class="left div_any01" style="width:48%;">
+        <div class="div_any_child" style="height: 420px;">
+            <div class="div_any_title"><img src="../images/title_18.png">业务板块分布</div>
+            <p id="pieChart1" class="p_chart" style="height: 400px;"></p>
+        </div>
+      </div>
+      <div class="right div_any01" style="width:48%;">
+          <div class="div_any_child" style="height: 420px;">
+              <div class="div_any_title"><img src="../images/title_19.png">成本类型分布</div>
+              <p id="pieChart2" class="p_chart" style="height: 400px;"></p>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- 版权信息 -->
+<div class="copyright">
+    <p class="copyright-info">作者：Yue-xin GENG | 专业：大数据专业</p>
+</div>
+
+</body>
+</html>
