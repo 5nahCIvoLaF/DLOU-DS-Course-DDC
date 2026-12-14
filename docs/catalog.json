@@ -218,6 +218,12 @@
           "name": "数据科学与工程算法",
           "status": "archived",
           "status_text": "Transformer 与 Qwen 量化部署实验 + Llama8B 部署期末（含 notebook）"
+        },
+        {
+          "index": 6,
+          "name": "数据科学建模与分析",
+          "status": "archived",
+          "status_text": "线性规划实验 + 期末：法医 STR 身份鉴定建模（D 题，37 图 4 脚本）"
         }
       ]
     },
