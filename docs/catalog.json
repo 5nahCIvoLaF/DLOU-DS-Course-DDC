@@ -212,6 +212,12 @@
           "name": "海洋视觉感知技术",
           "status": "archived",
           "status_text": "语义分割实验报告 + 期末项目（海洋分割与鱼病检测，七章 47 图）"
+        },
+        {
+          "index": 5,
+          "name": "数据科学与工程算法",
+          "status": "archived",
+          "status_text": "Transformer 与 Qwen 量化部署实验 + Llama8B 部署期末（含 notebook）"
         }
       ]
     },
